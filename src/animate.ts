@@ -47,13 +47,10 @@ export function animate() {
         ([entry]) => {
           if (!entry.isIntersecting) return;
           io.disconnect();
+          if (!document.createElement("canvas").getContext("webgl2")) return;
           import("./plate")
             .then(({ plate }) => {
-              if (
-                disposed ||
-                !document.createElement("canvas").getContext("webgl2")
-              )
-                return;
+              if (disposed) return;
               model = plate(host);
               const st = ScrollTrigger.getAll().find((x) => x.pin === pin);
               const p = (st?.progress ?? 0) * 3,
@@ -125,24 +122,22 @@ export function animate() {
         scrub: 0.5,
       },
     });
-    gsap.utils
-      .toArray<HTMLElement>(".lines")
-      .forEach((el) =>
-        gsap.fromTo(
-          el,
-          { x: mobile ? -6 : -18 },
-          {
-            x: mobile ? 6 : 18,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el.parentElement,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.65,
-            },
+    gsap.utils.toArray<HTMLElement>(".lines").forEach((el) =>
+      gsap.fromTo(
+        el,
+        { x: mobile ? -6 : -18 },
+        {
+          x: mobile ? 6 : 18,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el.parentElement,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.65,
           },
-        ),
-      );
+        },
+      ),
+    );
     gsap.from(".case img", {
       scale: 1.04,
       opacity: 0,

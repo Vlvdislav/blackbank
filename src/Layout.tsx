@@ -1,3 +1,4 @@
+import { DeferredImage } from "./DeferredImage";
 import React, { useState } from "react";
 import { faq } from "./content.json";
 import variants from "./steps.json";
@@ -30,8 +31,8 @@ function Questions() {
   );
 }
 const assetPathPrefix = "/figma";
-const imgPng = `${assetPathPrefix}/49f3c0028a39c428.png`;
-const imgPng1 = `${assetPathPrefix}/e980fbb770e0508e.png`;
+const imgPng = `${assetPathPrefix}/49f3c0028a39c428.webp`;
+const imgPng1 = `${assetPathPrefix}/e980fbb770e0508e.webp`;
 const img6 = `${assetPathPrefix}/ab7770efd0f22146.webp`;
 const img7 = `${assetPathPrefix}/ac7bb120b96fdf21.webp`;
 const img8 = `${assetPathPrefix}/260358ae638e6264.webp`;
@@ -80,196 +81,199 @@ export function Hero() {
       <div className="pendant">
         <div className="stage">
           <div className="poster">
-            <img src={imgPng} alt="Карта Black Bank на ленте" />
-            <img src={imgPng1} alt="" />
+            <img
+              fetchPriority="high"
+              src={imgPng}
+              alt="Карта Black Bank на ленте"
+            />
+            <img fetchPriority="high" src={imgPng1} alt="" />
           </div>
-          <button hidden aria-label="Перевернуть карту" />
+          <button hidden aria-pressed="false" aria-label="Перевернуть карту" />
         </div>{" "}
-        <div className="seal absolute flex items-center justify-center left-[1405.66px] size-[184.48px] top-[730px]">
-          <div className="flex-none rotate-[12deg]">
-            <div className="relative size-[155.54px]">
-              <div className="absolute left-0 size-[155.54px] top-0">
-                <div className="absolute inset-[-3.47%_-6.93%_-9.41%_-5.94%]">
-                  <img
-                    alt=""
-                    className="block max-w-none size-full"
-                    src={img3}
-                  />
+      </div>
+      <div
+        aria-hidden="true"
+        className="seal absolute flex items-center justify-center left-[1405.66px] size-[184.48px] top-[730px]"
+      >
+        <div className="flex-none rotate-[12deg]">
+          <div className="relative size-[155.54px]">
+            <div className="absolute left-0 size-[155.54px] top-0">
+              <div className="absolute inset-[-3.47%_-6.93%_-9.41%_-5.94%]">
+                <img alt="" className="block max-w-none size-full" src={img3} />
+              </div>
+            </div>
+            <div className="absolute left-[7.7px] size-[140.14px] top-[7.7px]">
+              <img
+                alt=""
+                className="absolute block inset-0 max-w-none size-full"
+                src={imgEllipse}
+              />
+            </div>
+            <div className="absolute left-[11.55px] size-[132.44px] top-[11.55px]">
+              <img
+                alt=""
+                className="absolute block inset-0 max-w-none size-full"
+                src={imgEllipse1}
+              />
+            </div>
+            <div className="absolute left-[32.34px] size-[90.86px] top-[32.34px]">
+              <img
+                alt=""
+                className="absolute block inset-0 max-w-none size-full"
+                src={imgEllipse2}
+              />
+            </div>
+            <div className="absolute left-0 overflow-clip size-[155.54px] top-0">
+              <div className="absolute flex h-[17.995px] items-center justify-center left-[26.51px] top-[32.97px] w-[18.661px]">
+                <div className="flex-none rotate-[-49.5deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    B
+                  </p>
                 </div>
               </div>
-              <div className="absolute left-[7.7px] size-[140.14px] top-[7.7px]">
+              <div className="absolute flex h-[18.124px] items-center justify-center left-[35.15px] top-[25.39px] w-[17.004px]">
+                <div className="flex-none rotate-[-38.5deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    L
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[19.271px] items-center justify-center left-[44.18px] top-[19px] w-[17.145px]">
+                <div className="flex-none rotate-[-27.5deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    A
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[18.181px] items-center justify-center left-[55.04px] top-[15.81px] w-[14.132px]">
+                <div className="flex-none rotate-[-16.5deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    C
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[16.885px] items-center justify-center left-[67.12px] top-[14.41px] w-[11.487px]">
+                <div className="flex-none rotate-[-5.5deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    K
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[18.181px] items-center justify-center left-[86.36px] top-[15.81px] w-[14.132px]">
+                <div className="flex-none rotate-[16.5deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    B
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[19.271px] items-center justify-center left-[95.1px] top-[19.45px] w-[17.145px]">
+                <div className="flex-none rotate-[27.5deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    A
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[19.369px] items-center justify-center left-[102.9px] top-[25px] w-[18.569px]">
+                <div className="flex-none rotate-[38.5deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    N
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[17.995px] items-center justify-center left-[110.61px] top-[33.25px] w-[18.661px]">
+                <div className="flex-none rotate-[49.5deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    K
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="absolute left-0 overflow-clip size-[155.54px] top-0">
+              <div className="absolute flex h-[21.853px] items-center justify-center left-[25.51px] top-[104.28px] w-[21.927px]">
+                <div className="flex-none rotate-[48deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    W
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[19.41px] items-center justify-center left-[35.94px] top-[113.22px] w-[18.304px]">
+                <div className="flex-none rotate-[36deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    O
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[18.277px] items-center justify-center left-[47.62px] top-[119.5px] w-[14.73px]">
+                <div className="flex-none rotate-[24deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    R
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[17.522px] items-center justify-center left-[60.38px] top-[123.59px] w-[12.13px]">
+                <div className="flex-none rotate-[12deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    L
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[16.953px] items-center justify-center left-[70.27px] top-[125.5px] w-[11.61px]">
+                <div className="flex-none rotate-[5.97deg]">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    D
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[18.769px] items-center justify-center left-[80.54px] top-[122.87px] w-[17.999px]">
+                <div className="-rotate-[12deg] flex-none">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    W
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[16.244px] items-center justify-center left-[95.43px] top-[120.54px] w-[10.162px]">
+                <div className="-rotate-[24deg] flex-none">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    I
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[18.822px] items-center justify-center left-[101.78px] top-[113.46px] w-[17.495px]">
+                <div className="-rotate-[36deg] flex-none">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    D
+                  </p>
+                </div>
+              </div>
+              <div className="absolute flex h-[17.394px] items-center justify-center left-[110.41px] top-[106.17px] w-[17.912px]">
+                <div className="-rotate-[48deg] flex-none">
+                  <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
+                    E
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="absolute left-[19.25px] size-[6.16px] top-[74.69px]">
+              <img
+                alt=""
+                className="absolute block inset-0 max-w-none size-full"
+                src={imgEllipse3}
+              />
+            </div>
+            <div className="absolute left-[130.13px] size-[6.16px] top-[74.69px]">
+              <img
+                alt=""
+                className="absolute block inset-0 max-w-none size-full"
+                src={imgEllipse3}
+              />
+            </div>
+            <div className="absolute inset-[35.15%_29.7%_38.47%_29.7%]">
+              <div className="absolute inset-[-5.81%_-3.55%_-3.28%_-3.55%]">
                 <img
                   alt=""
-                  className="absolute block inset-0 max-w-none size-full"
-                  src={imgEllipse}
+                  className="block max-w-none size-full"
+                  src={imgVector}
                 />
-              </div>
-              <div className="absolute left-[11.55px] size-[132.44px] top-[11.55px]">
-                <img
-                  alt=""
-                  className="absolute block inset-0 max-w-none size-full"
-                  src={imgEllipse1}
-                />
-              </div>
-              <div className="absolute left-[32.34px] size-[90.86px] top-[32.34px]">
-                <img
-                  alt=""
-                  className="absolute block inset-0 max-w-none size-full"
-                  src={imgEllipse2}
-                />
-              </div>
-              <div className="absolute left-0 overflow-clip size-[155.54px] top-0">
-                <div className="absolute flex h-[17.995px] items-center justify-center left-[26.51px] top-[32.97px] w-[18.661px]">
-                  <div className="flex-none rotate-[-49.5deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      B
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[18.124px] items-center justify-center left-[35.15px] top-[25.39px] w-[17.004px]">
-                  <div className="flex-none rotate-[-38.5deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      L
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[19.271px] items-center justify-center left-[44.18px] top-[19px] w-[17.145px]">
-                  <div className="flex-none rotate-[-27.5deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      A
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[18.181px] items-center justify-center left-[55.04px] top-[15.81px] w-[14.132px]">
-                  <div className="flex-none rotate-[-16.5deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      C
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[16.885px] items-center justify-center left-[67.12px] top-[14.41px] w-[11.487px]">
-                  <div className="flex-none rotate-[-5.5deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      K
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[18.181px] items-center justify-center left-[86.36px] top-[15.81px] w-[14.132px]">
-                  <div className="flex-none rotate-[16.5deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      B
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[19.271px] items-center justify-center left-[95.1px] top-[19.45px] w-[17.145px]">
-                  <div className="flex-none rotate-[27.5deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      A
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[19.369px] items-center justify-center left-[102.9px] top-[25px] w-[18.569px]">
-                  <div className="flex-none rotate-[38.5deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      N
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[17.995px] items-center justify-center left-[110.61px] top-[33.25px] w-[18.661px]">
-                  <div className="flex-none rotate-[49.5deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      K
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="absolute left-0 overflow-clip size-[155.54px] top-0">
-                <div className="absolute flex h-[21.853px] items-center justify-center left-[25.51px] top-[104.28px] w-[21.927px]">
-                  <div className="flex-none rotate-[48deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      W
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[19.41px] items-center justify-center left-[35.94px] top-[113.22px] w-[18.304px]">
-                  <div className="flex-none rotate-[36deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      O
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[18.277px] items-center justify-center left-[47.62px] top-[119.5px] w-[14.73px]">
-                  <div className="flex-none rotate-[24deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      R
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[17.522px] items-center justify-center left-[60.38px] top-[123.59px] w-[12.13px]">
-                  <div className="flex-none rotate-[12deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      L
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[16.953px] items-center justify-center left-[70.27px] top-[125.5px] w-[11.61px]">
-                  <div className="flex-none rotate-[5.97deg]">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      D
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[18.769px] items-center justify-center left-[80.54px] top-[122.87px] w-[17.999px]">
-                  <div className="-rotate-[12deg] flex-none">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      W
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[16.244px] items-center justify-center left-[95.43px] top-[120.54px] w-[10.162px]">
-                  <div className="-rotate-[24deg] flex-none">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      I
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[18.822px] items-center justify-center left-[101.78px] top-[113.46px] w-[17.495px]">
-                  <div className="-rotate-[36deg] flex-none">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      D
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute flex h-[17.394px] items-center justify-center left-[110.41px] top-[106.17px] w-[17.912px]">
-                  <div className="-rotate-[48deg] flex-none">
-                    <p className="[word-break:break-word] family-Unbounded font-medium leading-[15.4px] relative text-[#201a14] text-[10.78px] tracking-[-0.048em] whitespace-nowrap">
-                      E
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="absolute left-[19.25px] size-[6.16px] top-[74.69px]">
-                <img
-                  alt=""
-                  className="absolute block inset-0 max-w-none size-full"
-                  src={imgEllipse3}
-                />
-              </div>
-              <div className="absolute left-[130.13px] size-[6.16px] top-[74.69px]">
-                <img
-                  alt=""
-                  className="absolute block inset-0 max-w-none size-full"
-                  src={imgEllipse3}
-                />
-              </div>
-              <div className="absolute inset-[35.15%_29.7%_38.47%_29.7%]">
-                <div className="absolute inset-[-5.81%_-3.55%_-3.28%_-3.55%]">
-                  <img
-                    alt=""
-                    className="block max-w-none size-full"
-                    src={imgVector}
-                  />
-                </div>
               </div>
             </div>
           </div>
@@ -457,14 +461,14 @@ export function Journal() {
     <section id="journal" className="sheet">
       {" "}
       <div className="panel absolute h-[2180px] left-0 top-0 w-[1920px]">
-        <img
+        <DeferredImage
           alt=""
           className="absolute block inset-0 max-w-none size-full"
           src={img4}
         />
       </div>
       <div className="lines absolute h-[2180px] left-0 top-0 w-[1920px]">
-        <img
+        <DeferredImage
           alt=""
           className="absolute block inset-0 max-w-none size-full"
           src={img5}
@@ -482,7 +486,7 @@ export function Journal() {
         {" "}
         <div className="absolute h-[608px] left-[1208px] overflow-clip rounded-[5px] top-[70px] w-[552px]">
           <div className="absolute h-[672px] left-0 top-[-32px] w-[552px]">
-            <img
+            <DeferredImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
               loading="lazy"
@@ -548,7 +552,7 @@ export function Journal() {
         {" "}
         <div className="absolute h-[612px] left-[160px] overflow-clip rounded-[5px] top-[480px] w-[486px]">
           <div className="absolute h-[676px] left-0 top-[-32px] w-[486px]">
-            <img
+            <DeferredImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
               loading="lazy"
@@ -616,7 +620,7 @@ export function Journal() {
         {" "}
         <div className="absolute h-[454px] left-[1297px] overflow-clip rounded-[5px] top-[1196px] w-[424px]">
           <div className="absolute h-[518px] left-0 top-[-32px] w-[424px]">
-            <img
+            <DeferredImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
               loading="lazy"
@@ -682,7 +686,7 @@ export function Journal() {
         {" "}
         <div className="absolute h-[552px] left-[260px] overflow-clip rounded-[5px] top-[1330px] w-[578px]">
           <div className="absolute h-[616px] left-0 top-[-32px] w-[578px]">
-            <img
+            <DeferredImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
               loading="lazy"
@@ -752,21 +756,21 @@ export function Steps() {
     <section id="steps" className="sheet">
       {" "}
       <div className="panel absolute h-[760px] left-0 top-[160px] w-[1920px]">
-        <img
+        <DeferredImage
           alt=""
           className="absolute block inset-0 max-w-none size-full"
           src={img10}
         />
       </div>
       <div className="lines absolute h-[1080px] left-0 top-0 w-[1920px]">
-        <img
+        <DeferredImage
           alt=""
           className="absolute block inset-0 max-w-none size-full"
           src={img11}
         />
       </div>
       <div className="refraction absolute h-[900px] left-0 top-[90px] w-[1920px]">
-        <img
+        <DeferredImage
           alt=""
           className="absolute block inset-0 max-w-none size-full"
           src={img12}
@@ -858,7 +862,7 @@ export function FAQ() {
     <section id="faq" className="sheet">
       {" "}
       <div className="lines absolute h-[800px] left-0 top-0 w-[1920px]">
-        <img
+        <DeferredImage
           alt=""
           className="absolute block inset-0 max-w-none size-full"
           src={img14}
@@ -880,14 +884,14 @@ export function Contacts() {
     <section id="contacts" className="sheet">
       {" "}
       <div className="panel absolute h-[1320px] left-0 top-0 w-[1920px]">
-        <img
+        <DeferredImage
           alt=""
           className="absolute block inset-0 max-w-none size-full"
           src={img15}
         />
       </div>
       <div className="lines absolute h-[790px] left-0 top-[70px] w-[1920px]">
-        <img
+        <DeferredImage
           alt=""
           className="absolute block inset-0 max-w-none size-full"
           src={img16}
@@ -902,7 +906,7 @@ export function Contacts() {
             className="absolute h-[880px] left-0 mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-size-[1000px_880px] top-0 w-[1000px]"
             style={{ maskImage: `url("${img18}")` }}
           >
-            <img
+            <DeferredImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
               loading="lazy"

@@ -1,3 +1,4 @@
+import { economical } from "./quality";
 import * as T from "three";
 export function plate(host: HTMLElement) {
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
@@ -57,7 +58,7 @@ export function plate(host: HTMLElement) {
   const resize = new ResizeObserver(() => {
     renderer.setPixelRatio(
       Math.min(
-        2,
+        economical() ? 1 : 1.6,
         (devicePixelRatio * host.getBoundingClientRect().width) / 500,
       ),
     );

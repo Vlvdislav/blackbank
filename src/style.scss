@@ -3,7 +3,7 @@
 @each $font in Onest, Unbounded, IBMPlexMono-Medium {
   @font-face {
     font-family: $font;
-    src: url("/fonts/#{$font}.ttf");
+    src: url("/fonts/#{$font}.woff2");
     font-display: swap;
     font-weight: 100 900;
   }
@@ -47,11 +47,10 @@ main {
 }
 .stage {
   position: absolute;
-  width: 869px;
-  height: 1040px;
+  width: 100%;
+  height: 1080px;
   right: 0;
   top: 0;
-  filter: drop-shadow(-14px 22px 18px #0009);
 }
 .stage canvas,
 .poster {
@@ -60,6 +59,15 @@ main {
   touch-action: pan-y;
   width: 100% !important;
   height: 100% !important;
+}
+.poster {
+  left: auto;
+  width: 869px !important;
+  height: 1040px !important;
+  filter: drop-shadow(-14px 22px 18px #0009);
+}
+.stage[data-settled] canvas {
+  filter: drop-shadow(-14px 22px 18px #0009);
 }
 .poster img {
   position: absolute;
@@ -74,9 +82,9 @@ main {
 }
 .stage button {
   position: absolute;
-  left: 15%;
+  right: 360px;
   top: 35%;
-  width: 40%;
+  width: 340px;
   height: 46%;
   pointer-events: none;
 }
@@ -214,11 +222,8 @@ figure > p {
 .apply > div:first-child p {
   letter-spacing: -0.048em;
 }
-.stage canvas {
+#hero.hover-card {
   cursor: grab;
-}
-.stage canvas:active {
-  cursor: grabbing;
 }
 .plate canvas {
   position: absolute;
@@ -290,9 +295,22 @@ figure > p {
   inset: 0;
   pointer-events: none;
 }
-.stage {
-  pointer-events: auto;
+#hero {
+  touch-action: pan-y pinch-zoom;
 }
+#hero.dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+.pendant {
+  z-index: 2;
+}
+@media (max-width: 959px) {
+  .stage {
+    width: 840px;
+  }
+}
+
 @media (max-width: 959px) {
   .sheet {
     width: 800px;
@@ -592,5 +610,14 @@ figure > p {
   }
   #hero .lines {
     opacity: 0.52;
+  }
+}
+.seal {
+  z-index: 3;
+}
+@media (max-width: 959px) {
+  #hero .seal {
+    left: 325.66px;
+    top: 1464px;
   }
 }

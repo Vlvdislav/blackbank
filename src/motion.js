@@ -1,3 +1,4 @@
+import { limited } from "./quality";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
@@ -24,10 +25,21 @@ export function hero(root) {
       button.onclick = null;
       poster.hidden = false;
     }
-    import("./card.js")
+    // Fonts and poster take priority over the optional WebGL bundle.
+    Promise.all([
+      document.fonts.ready,
+      ...Array.from(poster.querySelectorAll("img"), (img) => img.decode()),
+    ])
+      .then(async () => {
+        if (disposed || !document.createElement("canvas").getContext("webgl2"))
+          throw Error("Static poster");
+        if (limited()) await new Promise((resolve) => setTimeout(resolve, 750));
+        if (disposed) throw Error("Disposed");
+        return import("./card.js");
+      })
       .then(({ mountCard }) => {
         if (disposed) return;
-        if (!document.createElement("canvas").getContext("webgl2")) return;
+
         model = mountCard(
           host,
           () => {

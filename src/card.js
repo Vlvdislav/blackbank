@@ -1,7 +1,8 @@
+import { economical } from "./quality";
 import * as T from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 export function mountCard(host, ready, fail) {
-  let raf,
+  let raf = 0,
     active = false,
     loaded = false;
   function check(value) {
@@ -261,7 +262,7 @@ export function mountCard(host, ready, fail) {
     dirty = true;
   };
   textureImg.onerror = fail;
-  textureImg.src = new URL("./ref0.png", import.meta.url).href;
+  textureImg.src = host.querySelector(".poster img").src;
   let gear = group(pivot, "Forged swivel • split ring");
   const pt = ([x, y, z = 0]) => [x * 1.28 - 43.64, 454 - y * 1.28, z];
   const rail = (name, a, w, loop = false) => {
@@ -418,7 +419,7 @@ export function mountCard(host, ready, fail) {
     dirty = true;
   };
   baking.onerror = fail;
-  baking.src = new URL("./ref1.png", import.meta.url).href;
+  baking.src = host.querySelector(".poster img + img").src;
   let brand = document.createElement("canvas");
   brand.width = 512;
   brand.height = 96;
@@ -463,8 +464,8 @@ export function mountCard(host, ready, fail) {
   let fabric = group(root, "Jacquard • two ply nylon");
   let straps = [];
   function strip(tail) {
-    const N = 90,
-      M = 20,
+    const N = economical() ? 48 : 80,
+      M = economical() ? 10 : 16,
       a = [],
       idx = [],
       uvs = [],
@@ -525,33 +526,20 @@ export function mountCard(host, ready, fail) {
     let n = mesh(fabric, g, mats);
     n.name = tail ? "Ribbon • return" : "Ribbon • load";
     n.frustumCulled = false;
-    let stitches = [1, 2, 18, 19].map((j, i) => {
-      let line = new T.Line(
-        new T.BufferGeometry().setFromPoints(
-          Array.from({ length: N + 1 }, () => new V()),
-        ),
-        new T.LineDashedMaterial({
-          color: i == 1 || i == 2 ? 0x781d00 : 0xff9a47,
-          dashSize: 6,
-          gapSize: 3,
-        }),
-      );
-      line.visible = false;
-      fabric.add(line);
-      line.frustumCulled = false;
-      return line;
-    });
+    const point = new V(),
+      rotated = new V(),
+      axis = new V(0, 0, 1);
     let restAnchor = joint.position.clone();
     straps.push(() => {
       let disp = joint.getWorldPosition(new V()).sub(restAnchor);
       for (let k = 0; k < local.length; k++) {
         let q = local[k],
           t = clamp((q.y - 358) / 240, 0, 1),
-          p = q.clone();
+          p = point.copy(q);
         if (!tail) {
-          let d = q
-            .clone()
-            .applyAxisAngle(new V(0, 0, 1), pivot.rotation.z)
+          let d = rotated
+            .copy(q)
+            .applyAxisAngle(axis, pivot.rotation.z)
             .add(pivot.position);
           p.lerp(d, 1 - t * t * (3 - 2 * t));
           p.z += disp.x * 0.11 * Math.sin(t * pi);
@@ -560,18 +548,6 @@ export function mountCard(host, ready, fail) {
           p.y += disp.y * 0.05;
         }
         g.attributes.position.setXYZ(k, p.x, p.y, p.z);
-        let j = [1, 2, 18, 19].indexOf(k % (M + 1));
-        if (j >= 0)
-          stitches[j].geometry.attributes.position.setXYZ(
-            Math.floor(k / (M + 1)),
-            p.x,
-            p.y,
-            p.z + 1,
-          );
-      }
-      for (let l of stitches) {
-        l.geometry.attributes.position.needsUpdate = true;
-        l.computeLineDistances();
       }
       g.attributes.position.needsUpdate = true;
       g.computeVertexNormals();
@@ -603,62 +579,51 @@ export function mountCard(host, ready, fail) {
     shine = 0;
   let dirty = true,
     drag = null,
-    reduce = matchMedia("(prefers-reduced-motion: reduce)").matches,
-    scale,
-    topY,
-    mid;
+    halfRate = economical();
   let state = [0, 0, 0, 0, 0],
     vel = state.slice(),
     target = state.slice(),
     start = 0;
+  // Keep the pivot 517 units from the right edge at every viewport width.
+  let quality = halfRate ? 0.8 : 1,
+    samples = 0,
+    elapsed = 0;
   function size() {
-    let w = host.clientWidth,
+    const w = host.clientWidth,
       h = host.clientHeight;
     if (!w || !h) return;
-    scale = Math.min(h / 1040, w / 869);
-    topY = Math.min(490, 389 + Math.max(0, h / scale - 1040) * 0.33);
-    mid = w / scale / 2 - 352;
-    cam.left = mid - w / scale / 2;
-    cam.right = mid + w / scale / 2;
-    cam.top = topY;
-    cam.bottom = topY - h / scale;
+    cam.right = 517;
+    cam.left = 517 - w;
+    cam.top = 389;
+    cam.bottom = 389 - h;
     cam.updateProjectionMatrix();
+    const density = (devicePixelRatio * host.getBoundingClientRect().width) / w;
     r.setPixelRatio(
-      Math.min(
-        1.6,
-        (devicePixelRatio * host.getBoundingClientRect().width) / w,
-      ),
+      Math.min(1.5, density, Math.sqrt(2350000 / (w * h))) * quality,
     );
-    r.setSize(w, h);
+    r.setSize(w, h, false);
     dirty = true;
+    wake();
   }
   const resize = new ResizeObserver(size);
   resize.observe(host);
+  window.addEventListener("resize", size);
   size();
-  const seal = host.parentElement.querySelector(".seal");
-  function alignSeal() {
-    const project = (x, y) =>
-      new V(...fromPix(x, y, 6)).applyMatrix4(body.matrixWorld);
-    const c = project(344.9, 496.24),
-      u = project(345.9, 496.24).sub(c),
-      v = project(344.9, 497.24).sub(c);
-    seal.style.visibility = u.x * v.y - u.y * v.x < 0 ? "visible" : "hidden";
-    seal.style.transform =
-      "matrix(" +
-      [u.x, -u.y, v.x, -v.y, c.x - 94.9, -c.y - 433.24].join(",") +
-      ")";
-  }
   function pose() {
     let [x, y, a, b, c] = state;
-    cursor.value = 0.62 + pointer * 1.4 + Math.sin(b) * 0.6;
-    gloss.value = shine + Math.abs(Math.sin(b)) * 0.5;
+    cursor.value = 0.62 + ((pointer - x) / 869) * 1.4 + Math.sin(b) * 0.6;
+    gloss.value =
+      shine +
+      Math.abs(Math.sin(b)) * 0.5 +
+      Math.min(0.38, Math.abs(vel[0]) / 1800);
+    cursor.value += Math.sin(x / 260) * 0.32;
     pivot.position.set(x, y, 0);
     pivot.rotation.z = a;
     body.rotation.order = "ZYX";
     body.rotation.set(0.012, b, -ang + c);
     root.updateMatrixWorld();
     for (let update of straps) update();
-    alignSeal();
+
     r.render(scene, cam);
   }
   function replay() {
@@ -672,11 +637,22 @@ export function mountCard(host, ready, fail) {
   function flip() {
     delete host.dataset.settled;
     target[3] = Math.abs(target[3]) > 1 ? 0 : pi;
+    host
+      .querySelector("button")
+      .setAttribute("aria-pressed", String(target[3] !== 0));
     dirty = true;
+    wake();
   }
 
   let canvas = r.domElement;
-  canvas.onpointerdown = (e) => {
+  const hero = host.closest("#hero"),
+    events = new AbortController();
+  function listen(type, handler) {
+    hero.addEventListener(type, handler, { signal: events.signal });
+  }
+  listen("pointerdown", (e) => {
+    if (drag || !e.isPrimary || e.button !== 0 || e.target.closest("a,button"))
+      return;
     const rect = canvas.getBoundingClientRect(),
       ray = new T.Raycaster();
     ray.setFromCamera(
@@ -687,8 +663,12 @@ export function mountCard(host, ready, fail) {
       cam,
     );
     if (!ray.intersectObject(root, true).length) return;
-    canvas.setPointerCapture(e.pointerId);
+    if (e.pointerType === "mouse") e.preventDefault();
+    hero.setPointerCapture(e.pointerId);
+    hero.classList.add("dragging");
+    delete host.dataset.settled;
     drag = {
+      id: e.pointerId,
       x: e.clientX,
       y: e.clientY,
       a: state[0],
@@ -696,36 +676,48 @@ export function mountCard(host, ready, fail) {
       turn: e.shiftKey,
       old: target[3],
     };
-  };
-  canvas.onpointermove = (e) => {
-    let dx =
-        (e.clientX - canvas.getBoundingClientRect().left) /
-          canvas.getBoundingClientRect().width -
-        0.5,
-      dy =
-        (e.clientY - canvas.getBoundingClientRect().top) /
-          canvas.getBoundingClientRect().height -
-        0.5;
-    pointer = dx;
+  });
+  listen("pointermove", (e) => {
+    if (!e.isPrimary) return;
+    const rect = canvas.getBoundingClientRect(),
+      ratio = rect.width / host.clientWidth;
+    const localX = (e.clientX - rect.right) / ratio + 517 - state[0];
+    const dx = localX / 869,
+      dy = (e.clientY - rect.top) / rect.height - 0.5;
+    if (!drag) {
+      hero.classList.toggle(
+        "hover-card",
+        Math.abs(localX + 42) < 153 && dy > -0.17 && dy < 0.29,
+      );
+      if (Math.abs(localX) > 430) return;
+    }
+    pointer = localX + state[0];
     shine = 0.66;
     light.position.set(-500 + dx * 1450, 700 - dy * 950, 780);
     dirty = true;
+    wake();
     if (!drag) return;
-    let ratio = canvas.getBoundingClientRect().width / 869,
-      x = (e.clientX - drag.x) / ratio,
+    const x = (e.clientX - drag.x) / ratio,
       y = (drag.y - e.clientY) / ratio;
     if (drag.turn) {
       target[3] = drag.old + x / 125;
       return;
     }
-    target[0] = clamp(drag.a + x, -130, 162);
-    target[1] = clamp(drag.b + y, -64, 192);
-    target[2] = target[0] * 0.0018;
-    target[4] = target[0] * 0.0013;
-    target[3] = drag.old + x * 0.002;
-  };
-  canvas.onpointerup = canvas.onpointercancel = (e) => {
-    if (!drag) return;
+    target[0] = clamp(
+      drag.a + x,
+      cam.left + (host.clientWidth < 960 ? 250 : 395),
+      cam.right - 239,
+    );
+    target[1] = clamp(drag.b + y, -85, 192);
+    // Saturate rotation independently of horizontal travel.
+    const lean = Math.tanh(target[0] / 420);
+    target[2] = lean * 0.23;
+    target[4] = lean * 0.14;
+    target[3] = drag.old + Math.tanh(x / 400) * 0.34;
+  });
+  function release(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    hero.classList.remove("dragging");
     let turn = Math.round(target[3] / pi) * pi;
     target = [0, 0, 0, turn, 0];
     if (
@@ -735,12 +727,40 @@ export function mountCard(host, ready, fail) {
       flip();
     drag = null;
     dirty = true;
-  };
+    wake();
+  }
+  for (const name of ["pointerup", "pointercancel", "lostpointercapture"])
+    listen(name, release);
   let prev = 0;
+  function wake() {
+    if (active && !raf) {
+      prev = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+  }
   function frame(t) {
-    let dt = Math.min(3, Math.max(0, (t - prev) / 1000));
+    raf = 0;
+    if (!active) return;
+    const delta = t - prev;
+    if (delta < (halfRate ? 31 : 15)) {
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+    const dt = Math.min(3, delta / 1000);
     prev = t;
-    raf = requestAnimationFrame(frame);
+    elapsed += delta;
+    if (++samples === 18 || (samples >= 4 && elapsed / samples > 70)) {
+      const average = elapsed / samples;
+      if (!halfRate && average > 24) {
+        halfRate = true;
+        quality = 0.76;
+        size();
+      } else if (halfRate && average > 43 && quality > 0.56) {
+        quality = 0.55;
+        size();
+      }
+      elapsed = samples = 0;
+    }
     let moving = false;
     if (shine > 0.002) {
       shine *= Math.exp(-dt * 2);
@@ -749,8 +769,8 @@ export function mountCard(host, ready, fail) {
     const iterations = Math.max(6, Math.ceil(dt * 60));
     for (let k = 0; k < iterations; k++)
       for (let i = 0; i < 5; i++) {
-        let stiffness = drag ? 255 : [24, 48, 25, 48, 23][i],
-          damp = drag ? 26 : [4.7, 9, 4.2, 11, 4.2][i],
+        let stiffness = drag ? 420 : [24, 48, 25, 48, 23][i],
+          damp = drag ? 39 : [6.8, 9, 4.2, 11, 4.2][i],
           err = target[i] - state[i];
         vel[i] += ((stiffness * err - damp * vel[i]) * dt) / iterations;
         state[i] += (vel[i] * dt) / iterations;
@@ -761,6 +781,7 @@ export function mountCard(host, ready, fail) {
       pose();
       dirty = false;
     }
+    if (moving && !raf) raf = requestAnimationFrame(frame);
     if (!moving && !drag && !host.hasAttribute("data-settled"))
       host.dataset.settled = "true";
   }
@@ -768,10 +789,11 @@ export function mountCard(host, ready, fail) {
   function play(on) {
     if (active === on) return;
     active = on;
-    if (on) {
-      prev = performance.now();
-      raf = requestAnimationFrame(frame);
-    } else cancelAnimationFrame(raf);
+    if (on) wake();
+    else {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
   }
   canvas.addEventListener("webglcontextlost", fail);
   return {
@@ -779,9 +801,11 @@ export function mountCard(host, ready, fail) {
     flip,
     play,
     destroy() {
-      seal.style.cssText = "";
       play(false);
       resize.disconnect();
+      events.abort();
+      hero.classList.remove("dragging", "hover-card");
+      window.removeEventListener("resize", size);
       textureImg.onload =
         baking.onload =
         textureImg.onerror =

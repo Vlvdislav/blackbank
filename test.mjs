@@ -37,7 +37,9 @@ for (const [width, height] of [
   await p.evaluate(async () => {
     for (const i of document.images) i.loading = "eager";
     await document.fonts.ready;
-    await Promise.all([...document.images].map((i) => i.decode()));
+    await Promise.all(
+      [...document.images].filter((i) => i.src).map((i) => i.decode()),
+    );
   });
   const wait = (t) => p.waitForTimeout(t);
   const shot = async (name, h = height) =>
@@ -94,17 +96,34 @@ for (const [width, height] of [
     errors.push("overflow " + width);
   await shot("hero");
   if (width === 1920 && !process.env.NOGL && !process.env.REDUCE) {
+    const seal = p.locator(".seal");
+    const original = await seal.boundingBox();
+    const assertSeal = async () => {
+      if (
+        !(await seal.isVisible()) ||
+        JSON.stringify(await seal.boundingBox()) !== JSON.stringify(original)
+      )
+        throw Error("Seal moved");
+    };
+    await p.mouse.move(1360, 590);
+    await p.mouse.down();
+    await p.mouse.move(520, 510);
+    await p.waitForSelector("#hero.dragging", { state: "attached" });
+    await wait(1000);
+    await assertSeal();
+    await shot("drag");
+    await p.mouse.up();
+    await p.waitForSelector(".stage[data-settled]", {
+      state: "attached",
+      timeout: 120000,
+    });
     await p.locator(".stage button").focus();
     await p.keyboard.press("Enter");
-    await p.waitForFunction(
-      () => document.querySelector(".seal").style.visibility === "hidden",
-      null,
-      { timeout: 60000 },
-    );
-    console.log(
-      "flip",
-      await p.locator(".seal").evaluate((e) => e.style.visibility),
-    );
+    await p.waitForSelector(".stage[data-settled] button[aria-pressed=true]", {
+      state: "attached",
+      timeout: 120000,
+    });
+    await assertSeal();
     await p.keyboard.press("Enter");
   }
   for (const id of ["journal", "pin", "faq", "contacts"]) {
