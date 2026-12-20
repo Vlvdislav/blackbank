@@ -55,7 +55,7 @@ export function plate(host: HTMLElement) {
   function render() {
     if (loaded && active) renderer.render(scene, camera);
   }
-  const resize = new ResizeObserver(() => {
+  function size() {
     renderer.setPixelRatio(
       Math.min(
         economical() ? 1 : 1.6,
@@ -64,8 +64,10 @@ export function plate(host: HTMLElement) {
     );
     renderer.setSize(500, 900);
     render();
-  });
+  }
+  const resize = new ResizeObserver(size);
   resize.observe(host);
+  window.addEventListener("resize", size);
   renderer.domElement.addEventListener("webglcontextlost", () => {
     fallback.style.visibility = "";
     renderer.domElement.remove();
@@ -80,6 +82,7 @@ export function plate(host: HTMLElement) {
     destroy() {
       active = false;
       resize.disconnect();
+      window.removeEventListener("resize", size);
       fallback.style.visibility = "";
       renderer.domElement.remove();
       renderer.dispose();

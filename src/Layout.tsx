@@ -485,7 +485,10 @@ export function Journal() {
       <figure>
         {" "}
         <div className="absolute h-[608px] left-[1208px] overflow-clip rounded-[5px] top-[70px] w-[552px]">
-          <div className="absolute h-[672px] left-0 top-[-32px] w-[552px]">
+          <div
+            data-photo
+            className="absolute h-[672px] left-0 top-[-32px] w-[552px]"
+          >
             <DeferredImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
@@ -551,7 +554,10 @@ export function Journal() {
       <figure>
         {" "}
         <div className="absolute h-[612px] left-[160px] overflow-clip rounded-[5px] top-[480px] w-[486px]">
-          <div className="absolute h-[676px] left-0 top-[-32px] w-[486px]">
+          <div
+            data-photo
+            className="absolute h-[676px] left-0 top-[-32px] w-[486px]"
+          >
             <DeferredImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
@@ -619,7 +625,10 @@ export function Journal() {
       <figure>
         {" "}
         <div className="absolute h-[454px] left-[1297px] overflow-clip rounded-[5px] top-[1196px] w-[424px]">
-          <div className="absolute h-[518px] left-0 top-[-32px] w-[424px]">
+          <div
+            data-photo
+            className="absolute h-[518px] left-0 top-[-32px] w-[424px]"
+          >
             <DeferredImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
@@ -685,7 +694,10 @@ export function Journal() {
       <figure>
         {" "}
         <div className="absolute h-[552px] left-[260px] overflow-clip rounded-[5px] top-[1330px] w-[578px]">
-          <div className="absolute h-[616px] left-0 top-[-32px] w-[578px]">
+          <div
+            data-photo
+            className="absolute h-[616px] left-0 top-[-32px] w-[578px]"
+          >
             <DeferredImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"

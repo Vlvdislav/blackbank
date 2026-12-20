@@ -11,7 +11,55 @@ export function animate() {
     host = get(".plate");
 
   let model: ReturnType<typeof import("./plate").plate> | undefined;
-  const end = steps(pin, update);
+  let stopPlate: (() => void) | undefined;
+  let end: (() => void) | undefined;
+  let disposedLayout = false,
+    fonts = false,
+    frame = 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function layout() {
+    if (!fonts || disposedLayout) return;
+    const width = document.documentElement.clientWidth;
+    const narrow = width < 1024;
+    const height = width < 640 ? 844 : 1024;
+    const scale = width / (width < 640 ? 390 : 768);
+    const room = Math.min(
+      innerHeight,
+      window.visualViewport?.height ?? innerHeight,
+    );
+    let fits =
+      !reduce.matches && room >= 700 && (!narrow || height * scale <= room + 1);
+    if (fits && narrow) {
+      pin.classList.add("pinned");
+      const bounds = get("#steps").getBoundingClientRect();
+      fits =
+        get(".apply>a").getBoundingClientRect().bottom <= bounds.bottom + 1 &&
+        bounds.height <= room + 1;
+    }
+    if (!fits) {
+      stopPlate?.();
+      stopPlate = undefined;
+      end?.();
+      end = undefined;
+      pin.classList.remove("pinned");
+    } else if (!end) {
+      pin.classList.add("pinned");
+      end = steps(pin, update);
+      stopPlate = observePlate();
+    }
+    ScrollTrigger.refresh();
+  }
+  function queueLayout() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(layout);
+  }
+  document.fonts.ready.then(() => {
+    fonts = true;
+    queueLayout();
+  });
+  reduce.addEventListener("change", queueLayout);
+  window.addEventListener("resize", queueLayout);
+  window.addEventListener("orientationchange", queueLayout);
   function update(z: number, scale: number, p: number) {
     const i = Math.min(2, Math.floor(p)),
       t = p - i;
@@ -39,55 +87,58 @@ export function animate() {
       "translateX(" + Math.sin(p * Math.PI) * 55 + "px)";
     model?.update(z, scale, p);
   }
-  motion.add(
-    "(min-width:1024px) and (min-height:540px) and (prefers-reduced-motion:no-preference)",
-    () => {
-      let disposed = false;
-      const io = new IntersectionObserver(
-        ([entry]) => {
-          if (!entry.isIntersecting) return;
-          io.disconnect();
-          if (!document.createElement("canvas").getContext("webgl2")) return;
-          import("./plate")
-            .then(({ plate }) => {
-              if (disposed) return;
-              model = plate(host);
-              const st = ScrollTrigger.getAll().find((x) => x.pin === pin);
-              const p = (st?.progress ?? 0) * 3,
-                i = Math.min(2, Math.floor(p));
-              const mix = (k: "z" | "width") =>
-                gsap.utils.interpolate(
-                  variants[i][k],
-                  variants[i + 1][k],
-                  p - i,
-                );
-              update((mix("z") * Math.PI) / 180, mix("width") / 312, p);
-            })
-            .catch(() => {});
-        },
-        { rootMargin: "500px" },
-      );
-      io.observe(host);
-      return () => {
-        disposed = true;
+  function observePlate() {
+    let disposed = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
         io.disconnect();
-        model?.destroy();
-        model = undefined;
-      };
-    },
-  );
+        if (!document.createElement("canvas").getContext("webgl2")) return;
+        import("./plate")
+          .then(({ plate }) => {
+            if (disposed) return;
+            model = plate(host);
+            const st = ScrollTrigger.getAll().find((x) => x.pin === pin);
+            const p = (st?.progress ?? 0) * 3,
+              i = Math.min(2, Math.floor(p));
+            const mix = (k: "z" | "width") =>
+              gsap.utils.interpolate(variants[i][k], variants[i + 1][k], p - i);
+            update((mix("z") * Math.PI) / 180, mix("width") / 312, p);
+          })
+          .catch(() => {});
+      },
+      { rootMargin: "500px" },
+    );
+    io.observe(host);
+    return () => {
+      disposed = true;
+      io.disconnect();
+      model?.destroy();
+      model = undefined;
+    };
+  }
   motion.add("(prefers-reduced-motion:no-preference)", () => {
-    const mobile = innerWidth < 960;
+    const mobile = innerWidth < 1024;
     document.querySelectorAll("figure").forEach((f) => {
       const window = f.firstElementChild!,
-        picture = window.firstElementChild!;
+        picture = f.querySelector<HTMLElement>("[data-photo]")!;
+      const range = () =>
+        Math.min(
+          innerWidth < 640 ? 10 : innerWidth < 1024 ? 16 : 24,
+          Math.max(0, (picture.offsetHeight - window.clientHeight) / 2 - 1),
+        );
       const scrollTrigger = {
         trigger: window,
         start: "top bottom",
         end: "bottom top",
-        scrub: 0.6,
+        scrub: 0.45,
+        invalidateOnRefresh: true,
       };
-      gsap.fromTo(picture, { y: -24 }, { y: 24, ease: "none", scrollTrigger });
+      gsap.fromTo(
+        picture,
+        { y: () => -range() },
+        { y: range, ease: "none", scrollTrigger },
+      );
       gsap.fromTo(
         f.querySelectorAll(":scope>p,:scope>div:last-child"),
         { y: 12 },
@@ -160,7 +211,13 @@ export function animate() {
   return () => {
     window.removeEventListener("load", refresh);
     motion.revert();
-    end();
+    disposedLayout = true;
+    cancelAnimationFrame(frame);
+    reduce.removeEventListener("change", queueLayout);
+    window.removeEventListener("resize", queueLayout);
+    window.removeEventListener("orientationchange", queueLayout);
+    stopPlate?.();
+    end?.();
     stop();
   };
 }

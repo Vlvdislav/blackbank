@@ -1,0 +1,538 @@
+// Layout coordinates come from frames 52:59 and 52:386.
+@media (max-width: 1023px) {
+  :root {
+    --gutter: 44px;
+    --page: 768px;
+    --hero: 1024px;
+    --journal: 1650px;
+    --faq: 754px;
+    --contacts: 880px;
+    --logo: 0.74;
+    --footer-logo: 0.68;
+    --footer: 694px;
+    --article: 329px;
+    --q: 20px;
+    --answer: 18px;
+  }
+  .sheet {
+    width: var(--page);
+  }
+  #hero,
+  #journal,
+  #steps,
+  #contacts {
+    height: auto;
+  }
+  #hero {
+    min-height: var(--hero);
+    margin-top: env(safe-area-inset-top);
+  }
+  #journal {
+    min-height: var(--journal);
+  }
+  #contacts {
+    min-height: var(--contacts);
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+  #faq {
+    min-height: var(--faq);
+  }
+  .stage,
+  .seal,
+  .headline,
+  .brand,
+  .ticket,
+  .code,
+  .down,
+  .contact,
+  .journalTitle,
+  .plate,
+  .case,
+  .apply > a,
+  .talk > a,
+  .bottom > div:nth-child(2),
+  .bottom a,
+  figure > div:last-child {
+    transform-origin: top left;
+  }
+  .stage {
+    left: 0;
+    right: auto;
+    width: 1443px;
+    scale: 0.62;
+  }
+  .seal {
+    scale: 0.62;
+  }
+  .brand {
+    scale: var(--logo);
+  }
+  .contact {
+    left: 44px;
+    top: 108px;
+    scale: 0.91;
+  }
+  .contact,
+  .bottom a {
+    overflow: visible;
+  }
+  .contact a:after,
+  .bottom a:after {
+    content: "";
+    position: absolute;
+    inset: -16px 0;
+  }
+  .headline {
+    scale: 0.717;
+  }
+  .ticket {
+    scale: 0.83;
+  }
+  .code {
+    scale: 0.82 1;
+  }
+  .rule,
+  .service,
+  .marker,
+  .guide,
+  #journal .panel,
+  #contacts .panel {
+    display: none;
+  }
+  .down {
+    top: 925px;
+    left: 540px;
+    scale: 0.9;
+  }
+  .intro,
+  .talk > div:nth-child(2),
+  .apply > div:nth-child(2),
+  #journal figcaption > div {
+    white-space: normal;
+    p {
+      display: inline;
+      line-height: inherit;
+    }
+    p + p:before {
+      content: " ";
+    }
+  }
+  .intro {
+    font-size: 19px;
+    line-height: 26px;
+    width: 430px;
+  }
+  .journalTitle {
+    scale: 0.542;
+  }
+  #journal figure > p {
+    font-size: 72.98px;
+    line-height: 1;
+    -webkit-text-stroke: 1px #f6f5f2;
+  }
+  #journal figure > div:last-child {
+    scale: 0.59;
+  }
+  #journal figcaption {
+    height: auto;
+    overflow: visible;
+    width: var(--article);
+    gap: 12px;
+  }
+  #journal figcaption > p {
+    font-size: 29px;
+    line-height: 38px;
+    position: static;
+  }
+  #journal figcaption > div {
+    font-size: 17px;
+    line-height: 24px;
+    position: static;
+    width: 100%;
+  }
+  .apply,
+  .talk {
+    display: contents;
+  }
+  .apply > *,
+  .talk > * {
+    position: absolute;
+    z-index: 1;
+  }
+  .apply > div:first-child p,
+  .apply > div:first-child span {
+    font-size: 55px;
+    line-height: 60px;
+    color: var(--paper);
+  }
+  .apply > div:nth-child(2) {
+    font-size: 19px;
+    line-height: 26px;
+    width: 680px;
+  }
+  .apply > a {
+    scale: 0.95;
+  }
+  .plate {
+    scale: 0.66;
+  }
+  #steps {
+    min-height: var(--hero);
+  }
+  #pin.pinned {
+    display: grid;
+    align-content: center;
+    height: 100svh;
+  }
+  .panels {
+    left: 422px;
+    top: 416px;
+    width: 302px;
+    white-space: normal;
+    font-size: 18px;
+    line-height: 25px;
+  }
+  .panels article {
+    gap: 0;
+    display: block;
+  }
+  .panels h3 {
+    font-size: 27px;
+    line-height: 36px;
+    margin: 22px 0 14px;
+  }
+  .number {
+    font-size: 176.625px;
+    line-height: 1;
+    -webkit-text-stroke-width: 1px;
+  }
+  .progress {
+    width: 287px;
+    div {
+      flex: 1 1 0;
+    }
+  }
+  .faqTitle,
+  .faqTitle p,
+  .faqTitle span {
+    font-size: 52.36px;
+    line-height: 1;
+  }
+  .questions {
+    margin: 202px var(--gutter) 60px;
+    width: auto;
+  }
+  .questions button {
+    font-size: var(--q);
+    line-height: 28px;
+    min-height: 67px;
+    height: auto;
+    padding: 17px 0;
+    gap: 8px;
+  }
+  .questions span {
+    font-size: 24px;
+    width: 24px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .questions p {
+    font-size: var(--answer);
+    line-height: 26px;
+    width: calc(100% - 18px);
+    transform: translateY(-5px);
+  }
+  .questions p:after {
+    height: 34px;
+  }
+  .case {
+    scale: 0.54;
+  }
+  .talk > div:first-child,
+  .talk > div:first-child p,
+  .talk > div:first-child span {
+    font-size: 52.173px;
+    line-height: 1;
+  }
+  .talk > div:nth-child(2) {
+    font-size: 18px;
+    line-height: 25px;
+    width: 309px;
+  }
+  .talk > a {
+    scale: 0.91;
+  }
+  .bottom {
+    top: var(--footer);
+    height: calc(var(--contacts) - var(--footer));
+    width: 100%;
+    background: transparent;
+  }
+  .bottom > div:first-child {
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+  }
+  .bottom > div:nth-child(2) {
+    top: 26px;
+    left: var(--gutter);
+    scale: var(--footer-logo);
+  }
+  .bottom > p:not(.wordmark) {
+    display: none;
+  }
+  .bottom a {
+    left: 582px;
+    top: 26px;
+    scale: 0.88;
+  }
+  .wordmark {
+    font-size: 102.887px;
+    left: -8px;
+    top: 94px;
+  }
+}
+@media (max-width: 639px) {
+  :root {
+    --gutter: 22px;
+    --page: 390px;
+    --hero: 844px;
+    --journal: 1840px;
+    --faq: 696px;
+    --contacts: 891px;
+    --logo: 0.51;
+    --footer-logo: 0.51;
+    --footer: 737px;
+    --article: 295px;
+    --q: 16px;
+    --answer: 15px;
+  }
+  .stage {
+    width: 1019px;
+    scale: 0.5;
+  }
+  .seal {
+    scale: 0.5;
+  }
+  .down,
+  .contact {
+    display: none;
+  }
+  .headline {
+    scale: 0.464;
+  }
+  .intro {
+    font-size: 15px;
+    line-height: 21px;
+    width: 350px;
+  }
+  .ticket {
+    scale: 0.79;
+  }
+  .code {
+    scale: 0.442 0.55;
+  }
+  .journalTitle {
+    scale: 0.45;
+  }
+  #journal figure > p {
+    font-size: 61.336px;
+  }
+  #journal figure > div:last-child {
+    scale: 0.46;
+  }
+  #journal figcaption {
+    gap: 9px;
+  }
+  #journal figcaption > p {
+    font-size: 24px;
+    line-height: 31px;
+  }
+  #journal figcaption > div {
+    font-size: 15px;
+    line-height: 21px;
+  }
+  .apply > div:first-child p,
+  .apply > div:first-child span {
+    font-size: 39px;
+    line-height: 42px;
+  }
+  .apply > div:nth-child(2) {
+    font-size: 16px;
+    line-height: 22px;
+    width: 346px;
+  }
+  .apply > a {
+    scale: 0.8;
+  }
+  .plate {
+    scale: 0.401;
+  }
+  .panels {
+    left: 22px;
+    top: 318px;
+    width: 346px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .panels article > p:last-child {
+    white-space: pre-line;
+  }
+  .number {
+    font-size: 110.925px;
+    margin-left: 184px;
+  }
+  .panels h3 {
+    font-size: 24px;
+    line-height: 32px;
+    margin: 166px 0 11px;
+  }
+  .progress {
+    width: 343px;
+  }
+  .faqTitle,
+  .faqTitle p,
+  .faqTitle span {
+    font-size: 39.116px;
+  }
+  .questions {
+    margin-top: 164px;
+  }
+  .questions button {
+    min-height: max(61px, calc(44px / var(--scale)));
+    line-height: 22px;
+    padding: 15px 0;
+  }
+  .questions p {
+    line-height: 22px;
+  }
+  .questions p:after {
+    height: 30px;
+  }
+  .case {
+    scale: 0.421;
+  }
+  .talk > div:first-child,
+  .talk > div:first-child p,
+  .talk > div:first-child span {
+    font-size: 46.332px;
+  }
+  .talk > div:nth-child(2) {
+    font-size: 16px;
+    line-height: 22px;
+    width: 340px;
+  }
+  .talk > a {
+    scale: 0.813;
+  }
+  .bottom a {
+    left: 235px;
+    scale: 0.8;
+  }
+  .wordmark {
+    font-size: 52.247px;
+    left: -4px;
+    top: 96px;
+  }
+}
+@media (max-width: 1023px) {
+  #pin:not(.pinned) {
+    #steps {
+      display: flow-root;
+      padding: 0 var(--gutter) 60px;
+    }
+    .apply > div:nth-child(2) {
+      position: relative;
+      inset: auto;
+      margin-top: 222px;
+    }
+    .plate {
+      position: relative;
+      inset: auto;
+      left: 50%;
+      translate: -50% 0;
+      transform-origin: center top;
+      margin: 12px 0 -305px;
+    }
+    .panels {
+      position: relative;
+      inset: auto;
+      width: auto;
+      gap: 32px;
+    }
+    .panels article {
+      grid-area: auto !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      transform: none !important;
+      padding-left: 100px;
+      position: relative;
+    }
+    .number {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 54px;
+      margin: 0;
+    }
+    h3 {
+      margin: 0 0 8px;
+    }
+    .progress {
+      display: none;
+    }
+    .apply > a {
+      position: absolute;
+      top: auto;
+      bottom: 30px;
+    }
+    .panels {
+      margin-bottom: 66px;
+    }
+  }
+}
+@media (max-width: 639px) {
+  #pin:not(.pinned) {
+    .apply > div:nth-child(2) {
+      margin-top: 160px;
+    }
+    .plate {
+      margin-bottom: -540px;
+    }
+    .panels article {
+      padding-left: 70px;
+    }
+    .number {
+      font-size: 40px;
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  #journal figcaption {
+    z-index: 1;
+  }
+  .questions article,
+  .questions {
+    border-color: transparent;
+    background: linear-gradient(90deg, #77777a, transparent) top/100% 1px
+      no-repeat;
+  }
+  .questions {
+    background-position: bottom;
+  }
+  .questions button {
+    min-height: max(67px, calc(44px / var(--scale)));
+  }
+  .case {
+    transform-origin: top left;
+  }
+  .talk > div:first-child {
+    isolation: isolate;
+  }
+}
+@media (max-width: 639px) {
+  .questions button {
+    min-height: max(61px, calc(44px / var(--scale)));
+  }
+}

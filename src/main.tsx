@@ -2,6 +2,8 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { Hero, Journal, Steps, FAQ, Contacts } from "./Layout";
 import "./style.scss";
+import "./positions.scss";
+import "./responsive.scss";
 function resize() {
   const w = document.documentElement.clientWidth;
   document.documentElement.style.setProperty(
@@ -10,7 +12,7 @@ function resize() {
   );
   document.documentElement.style.setProperty(
     "--scale",
-    String(w / (w < 960 ? 800 : 1920)),
+    String(w / (w < 640 ? 390 : w < 1024 ? 768 : 1920)),
   );
 }
 resize();

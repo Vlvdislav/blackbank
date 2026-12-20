@@ -130,9 +130,12 @@ for (const [width, height] of [
     const h = await p
       .locator("#" + id)
       .evaluate((e) => Math.round(e.getBoundingClientRect().height));
-    if (id === "pin" && width >= 1024 && !process.env.REDUCE) {
+    if (id === "pin" && (await p.locator(".pin-spacer").count()) > 0) {
       for (const i of width === 1920 ? [0, 1, 2, 3, 1] : [2, 0]) {
-        await go(".pin-spacer", height * i);
+        await go(
+          ".pin-spacer",
+          (width < 640 ? 0.6 : width < 1024 ? 0.75 : 1) * height * i,
+        );
         await p.waitForFunction(
           (i) =>
             +getComputedStyle(document.querySelectorAll("[data-step]")[i])

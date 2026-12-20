@@ -705,8 +705,8 @@ export function mountCard(host, ready, fail) {
     }
     target[0] = clamp(
       drag.a + x,
-      cam.left + (host.clientWidth < 960 ? 250 : 395),
-      cam.right - 239,
+      cam.left + (innerWidth < 640 ? 250 : 395),
+      cam.right - 239 - (innerWidth < 640 ? 239 : innerWidth < 1024 ? 205 : 0),
     );
     target[1] = clamp(drag.b + y, -85, 192);
     // Saturate rotation independently of horizontal travel.
