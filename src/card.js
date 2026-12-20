@@ -582,11 +582,9 @@ export function mountCard(host, ready, fail) {
     halfRate = economical();
   let state = [0, 0, 0, 0, 0],
     vel = state.slice(),
-    target = state.slice(),
-    start = 0;
+    target = state.slice();
   // Keep the pivot 517 units from the right edge at every viewport width.
-  let quality = halfRate ? 0.8 : 1,
-    samples = 0,
+  let samples = 0,
     elapsed = 0;
   function size() {
     const w = host.clientWidth,
@@ -598,10 +596,15 @@ export function mountCard(host, ready, fail) {
     cam.bottom = 389 - h;
     cam.updateProjectionMatrix();
     const density = (devicePixelRatio * host.getBoundingClientRect().width) / w;
-    r.setPixelRatio(
-      Math.min(1.5, density, Math.sqrt(2350000 / (w * h))) * quality,
-    );
-    r.setSize(w, h, false);
+    // Keep detail stable across scroll and frame-time spikes. The backing
+    // buffer depends only on the viewport, display density and pixel budget.
+    const ratio = Math.min(1.5, density, Math.sqrt(2350000 / (w * h)));
+    const width = Math.round(w * ratio);
+    const height = Math.round(h * ratio);
+    if (!width || !height) return;
+    if (r.domElement.width !== width || r.domElement.height !== height) {
+      r.setSize(width, height, false);
+    }
     dirty = true;
     wake();
   }
@@ -748,18 +751,13 @@ export function mountCard(host, ready, fail) {
     }
     const dt = Math.min(3, delta / 1000);
     prev = t;
-    elapsed += delta;
-    if (++samples === 18 || (samples >= 4 && elapsed / samples > 70)) {
-      const average = elapsed / samples;
-      if (!halfRate && average > 24) {
-        halfRate = true;
-        quality = 0.76;
-        size();
-      } else if (halfRate && average > 43 && quality > 0.56) {
-        quality = 0.55;
-        size();
+    if (!halfRate) {
+      elapsed += delta;
+      samples++;
+      if (samples >= 18 || (samples >= 4 && elapsed / samples > 70)) {
+        halfRate = elapsed / samples > 24;
+        elapsed = samples = 0;
       }
-      elapsed = samples = 0;
     }
     let moving = false;
     if (shine > 0.002) {
@@ -789,8 +787,12 @@ export function mountCard(host, ready, fail) {
   function play(on) {
     if (active === on) return;
     active = on;
-    if (on) wake();
-    else {
+    samples = elapsed = 0;
+    if (on) {
+      // Repaint even when the spring was already at rest before leaving.
+      dirty = true;
+      wake();
+    } else {
       cancelAnimationFrame(raf);
       raf = 0;
     }
