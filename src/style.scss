@@ -240,7 +240,7 @@ figure > p {
     var(--shine, 120%) 0/300% 100%;
   background-clip: text;
 }
-@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   #pin {
     height: 100vh;
     display: grid;
@@ -248,8 +248,7 @@ figure > p {
     overflow: clip;
   }
 }
-@media (min-width: 1024px) and (max-height: 699px),
-  (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
   #steps {
     height: 1510px;
   }
@@ -307,7 +306,7 @@ figure > p {
 .seal {
   z-index: 3;
 }
-@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   #steps {
     zoom: min(var(--scale), var(--heightScale));
     justify-self: center;

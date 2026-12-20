@@ -1,0 +1,150 @@
+// Preserve the reference artboard when it fits. On short screens use
+// the same timeline with tighter spacing or a horizontal composition.
+#pin.pinned {
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  overflow: clip;
+  #steps {
+    zoom: var(--step-scale, var(--scale));
+  }
+}
+#pin.dense {
+  #steps {
+    min-height: 820px;
+  }
+  .apply > div:first-child {
+    top: 48px;
+  }
+  .apply > div:nth-child(2) {
+    top: 186px;
+  }
+  .plate {
+    top: 178px;
+    scale: 0.58;
+  }
+  .panels {
+    top: 280px;
+  }
+  .progress {
+    top: 672px;
+  }
+  .apply > a {
+    top: 726px;
+  }
+  #steps .panel {
+    top: 0;
+    height: 708px;
+  }
+}
+@media (max-width: 639px) {
+  #pin.pinned:not(.compact) .panels article:not(:first-child) .number {
+    transform: scale(0.88);
+    transform-origin: left center;
+  }
+  #pin.dense {
+    #steps {
+      min-height: 660px;
+    }
+    .apply > div:first-child {
+      top: 28px;
+    }
+    .apply > div:nth-child(2) {
+      top: 122px;
+    }
+    .plate {
+      top: 147px;
+      left: 8px;
+      scale: 0.34;
+    }
+    .panels {
+      top: 233px;
+    }
+    .panels h3 {
+      margin-top: 83px;
+    }
+    .progress {
+      top: 549px;
+    }
+    .apply > a {
+      top: 579px;
+    }
+    #steps .panel {
+      top: -12px;
+      height: 582px;
+    }
+    .refraction {
+      top: -2px;
+    }
+  }
+}
+#pin.compact {
+  #steps {
+    width: 740px;
+    min-height: 400px;
+  }
+  #steps .panel {
+    top: 0;
+    left: -125px;
+    width: 990px;
+    height: 400px;
+  }
+  .apply > div:first-child {
+    top: 95px;
+    left: 24px;
+    p,
+    span {
+      font-size: 29px;
+      line-height: 32px;
+    }
+  }
+  .apply > div:nth-child(2) {
+    top: 181px;
+    left: 24px;
+    width: 200px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .apply > a {
+    top: 260px;
+    left: 24px;
+    scale: 0.67;
+  }
+  .plate {
+    top: -2px;
+    left: 256px;
+    scale: 0.45;
+  }
+  .panels {
+    top: 76px;
+    left: 492px;
+    width: 225px;
+    font-size: 15px;
+    line-height: 20px;
+    .number {
+      font-size: 105px;
+      margin: 0;
+    }
+    h3 {
+      font-size: 20px;
+      line-height: 26px;
+      margin: 12px 0;
+    }
+    article > p:last-child {
+      white-space: normal;
+    }
+  }
+  .progress {
+    left: 492px;
+    top: 311px;
+    width: 214px;
+  }
+  .refraction {
+    left: -103px;
+    top: 0;
+    width: 865px;
+    height: 405px;
+  }
+}

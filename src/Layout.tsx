@@ -1,3 +1,4 @@
+import {Ticket} from "./Ticket";
 import { DeferredImage } from "./DeferredImage";
 import React, { useState } from "react";
 import { faq } from "./content.json";
@@ -49,8 +50,6 @@ const imgEllipse1 = `${assetPathPrefix}/e07fd9c83c0ab61a.svg`;
 const imgEllipse2 = `${assetPathPrefix}/dd191f3d3ddb2528.svg`;
 const imgEllipse3 = `${assetPathPrefix}/70ee36d97414861e.svg`;
 const imgVector = `${assetPathPrefix}/6e73b3109d173960.svg`;
-const imgEllipse4 = `${assetPathPrefix}/cd2819ad05a9b878.svg`;
-const imgLine = `${assetPathPrefix}/f01e03103fcd1430.svg`;
 const img4 = `${assetPathPrefix}/05f09dc98d6f7d74.webp`;
 const img5 = `${assetPathPrefix}/8abaf900eda374d7.svg`;
 const img10 = `${assetPathPrefix}/cfac5f5a4b4a7153.svg`;
@@ -350,56 +349,7 @@ export function Hero() {
         </p>
       </a>{" "}
       <div className="rule absolute bg-gradient-to-r from-[#e5e3de73] h-px left-[160px] to-[#99999900] top-[130px] via-[#cecfca33] via-[80%] w-[1300px]" />
-      <a
-        className="ticket absolute block cursor-pointer h-[76px] left-[161px] overflow-clip rounded-[9px] top-[771px] w-[340px]"
-        href="https://t.me/black2bank"
-        style={{
-          backgroundImage:
-            "linear-gradient(158.3837227098021deg, rgb(226, 223, 217) 9.0164%, rgb(255, 254, 250) 50%, rgb(232, 228, 222) 90.984%)",
-        }}
-        target="_blank"
-      >
-        <div
-          className="absolute h-[76px] left-[249px] top-0 w-[91px]"
-          style={{
-            backgroundImage:
-              "linear-gradient(124.03661118445348deg, rgb(255, 129, 77) 9.0164%, rgb(255, 89, 29) 90.984%)",
-          }}
-        />
-        <p className="[word-break:break-word] absolute family-Onest font-medium leading-[29px] left-[25px] text-[#101113] text-[21px] text-left top-[24px] tracking-[-0.02em] whitespace-nowrap">
-          Написать в telegram
-        </p>
-        <p className="[word-break:break-word] absolute family-Onest font-medium leading-[42px] left-[285px] text-[#101113] text-[30px] text-left top-[17px] tracking-[-0.02em] whitespace-nowrap">
-          ↗
-        </p>
-        <div className="absolute left-[241px] size-[14px] top-[-7px]">
-          <img
-            alt=""
-            className="absolute block inset-0 max-w-none size-full"
-            src={imgEllipse4}
-          />
-        </div>
-        <div className="absolute left-[241px] size-[14px] top-[69px]">
-          <img
-            alt=""
-            className="absolute block inset-0 max-w-none size-full"
-            src={imgEllipse4}
-          />
-        </div>
-        <div className="absolute flex h-[56px] items-center justify-center left-[248px] top-[10px] w-0">
-          <div className="flex-none rotate-[90deg]">
-            <div className="h-0 relative w-[56px]">
-              <div className="absolute inset-[-0.85px_0_0_0]">
-                <img
-                  alt=""
-                  className="block max-w-none size-full"
-                  src={imgLine}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </a>
+      <Ticket/>
       <div className="service absolute content-stretch flex gap-[18px] items-center left-[161px] overflow-clip top-[1002px]">
         <p className="[word-break:break-word] family-IBM_Plex_Mono leading-[20px] not-italic relative shrink-0 text-[#f5f3ed] text-[14px] tracking-[1%] whitespace-nowrap">
           BLACK BANK

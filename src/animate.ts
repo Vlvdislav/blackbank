@@ -19,29 +19,35 @@ export function animate() {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   function layout() {
     if (!fonts || disposedLayout) return;
-    const width = document.documentElement.clientWidth;
-    const narrow = width < 1024;
-    const height = width < 640 ? 844 : 1024;
-    const scale = width / (width < 640 ? 390 : 768);
-    const room = Math.min(
-      innerHeight,
-      window.visualViewport?.height ?? innerHeight,
-    );
-    let fits =
-      !reduce.matches && room >= 700 && (!narrow || height * scale <= room + 1);
-    if (fits && narrow) {
+    if (!reduce.matches) {
       pin.classList.add("pinned");
-      const bounds = get("#steps").getBoundingClientRect();
-      fits =
-        get(".apply>a").getBoundingClientRect().bottom <= bounds.bottom + 1 &&
-        bounds.height <= room + 1;
+      const width = document.documentElement.clientWidth;
+      const room = innerHeight;
+      const phone = width < 640;
+      const tablet = width < 1024 && !phone;
+      const designWidth = phone ? 390 : tablet ? 768 : 1920;
+      const designHeight = phone ? 844 : tablet ? 1024 : 1080;
+      const compact = width < 1024 && width / room > 1.06;
+      const dense =
+        !compact &&
+        (phone || tablet) &&
+        (room * designWidth) / width < designHeight * 0.95;
+      pin.classList.toggle("compact", compact);
+      pin.classList.toggle("dense", dense);
+      const h = compact ? 400 : dense ? (phone ? 660 : 820) : designHeight;
+      const w = compact ? 740 : designWidth;
+      get("#steps").style.setProperty(
+        "--step-scale",
+        String(Math.min(width / w, room / h)),
+      );
     }
-    if (!fits) {
+    if (reduce.matches) {
       stopPlate?.();
       stopPlate = undefined;
       end?.();
       end = undefined;
-      pin.classList.remove("pinned");
+      pin.classList.remove("pinned", "dense", "compact");
+      get("#steps").style.removeProperty("--step-scale");
     } else if (!end) {
       pin.classList.add("pinned");
       end = steps(pin, update);
@@ -53,6 +59,7 @@ export function animate() {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(layout);
   }
+  pin.classList.toggle("pinned", !reduce.matches);
   document.fonts.ready.then(() => {
     fonts = true;
     queueLayout();

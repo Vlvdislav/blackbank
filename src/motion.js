@@ -109,12 +109,12 @@ export function steps(root, rotate) {
     });
     variants.slice(1).forEach((_, i) => {
       tl.to(pose, { progress: i + 1, duration: 1, onUpdate: update }, i);
-      tl.to(panels[i], { autoAlpha: 0, y: -20, duration: 0.22 }, i + 0.32);
+      tl.to(panels[i], { autoAlpha: 0, y: -20, duration: 0.22 }, i + 0.37);
       tl.fromTo(
         panels[i + 1],
         { autoAlpha: 0, y: 24 },
         { autoAlpha: 1, y: 0, duration: 0.24 },
-        i + 0.54,
+        i + 0.41,
       );
     });
     return () => {

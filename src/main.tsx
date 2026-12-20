@@ -4,6 +4,7 @@ import { Hero, Journal, Steps, FAQ, Contacts } from "./Layout";
 import "./style.scss";
 import "./positions.scss";
 import "./responsive.scss";
+import "./step-fit.scss";
 function resize() {
   const w = document.documentElement.clientWidth;
   document.documentElement.style.setProperty(
